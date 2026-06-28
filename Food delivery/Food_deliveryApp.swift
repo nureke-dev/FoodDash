@@ -9,9 +9,14 @@ import SwiftUI
 
 @main
 struct Food_deliveryApp: App {
+    @StateObject private var auth = AuthStore()
+    @StateObject private var store = FoodStore()
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView()
+                .environmentObject(auth)
+                .environmentObject(store)
         }
     }
 }
